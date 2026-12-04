@@ -1,0 +1,22 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: opensw-library-mysql
+    environment:
+      MYSQL_DATABASE: library
+      MYSQL_USER: library
+      MYSQL_PASSWORD: library
+      MYSQL_ROOT_PASSWORD: root
+      TZ: Asia/Seoul
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    # 포트가 열려도 초기화 중엔 접속이 거부된다 → `docker compose up -d --wait` 로 healthy 까지 기다린다
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-ulibrary", "-plibrary", "--silent"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+      start_period: 5s
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci

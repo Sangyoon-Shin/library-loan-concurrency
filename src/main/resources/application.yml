@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: opensw-book-java
+  config:
+    # 프로젝트 루트의 .env (KEY=VALUE) 를 읽는다. 없으면 무시. 셸 환경변수가 있으면 그쪽이 우선.
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:mysql://localhost:${MYSQL_PORT:3306}/library?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: library
+    password: library
+    hikari:
+      maximum-pool-size: 20
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+library:
+  loan:
+    # NAIVE | TRANSACTIONAL | SYNCHRONIZED | PESSIMISTIC_LOCK | ATOMIC_UPDATE
+    strategy: ATOMIC_UPDATE
+    period-days: 14
+    max-per-member: 3
+  catalog:
+    default-quantity: 3
+    kakao:
+      base-url: https://dapi.kakao.com
+      rest-api-key: ${KAKAO_REST_API_KEY:}

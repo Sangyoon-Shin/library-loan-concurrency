@@ -1,0 +1,12 @@
+.gradle/
+build/
+.idea/
+*.iml
+out/
+*.log
+.DS_Store
+
+# 비밀 값 — 예시 파일만 남긴다
+.env
+.env.*
+!.env.example
